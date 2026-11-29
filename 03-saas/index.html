@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>キザミ | 店舗のための勤怠管理アプリ</title>
+  <meta name="description" content="架空の勤怠管理アプリを想定した制作サンプルです。">
+
+  <!-- フォント:BIZ UDPゴシック(数字や小さな文字も読みやすい、業務向けのフォント) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- 【つながり①】見た目は css/style.css -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip">本文へ移動</a>
+
+  <!-- ============ ヘッダー ============ -->
+  <header class="header">
+    <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true"></span>キザミ</a>
+
+    <!-- 【つながり②】js/script.js がメニューを開け閉めする -->
+    <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="global-nav">メニュー</button>
+
+    <nav class="nav" id="global-nav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="#features">できること</a></li>
+        <li><a href="#how">使い方</a></li>
+        <li><a href="#pricing">料金</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ul>
+      <a href="#start" class="button button-small">無料で始める</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ ファーストビュー ============ -->
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="hero-for">アルバイトの多い飲食店・小売店のための勤怠管理アプリ</p>
+        <h1>月末の集計作業を、<br>なくす。</h1>
+        <p>スタッフはスマホで打刻するだけ。勤務時間は自動で集計され、給与計算に使える形でそのまま書き出せます。5人までずっと無料です。</p>
+        <div class="hero-actions">
+          <a href="#start" class="button">無料で始める</a>
+          <a href="#pricing" class="text-link">料金を見る</a>
+        </div>
+      </div>
+
+      <!-- アプリの画面の見本(実際に押せるデモ) -->
+      <!-- 【つながり③】時計・ボタン・記録は js/script.js が動かす -->
+      <div class="demo" aria-label="打刻画面のデモ">
+        <div class="phone">
+          <p class="phone-shop">みなもと駅前店</p>
+          <p class="phone-date" id="demo-date"></p>
+          <p class="phone-clock" id="demo-clock">--:--:--</p>
+          <p class="phone-status" id="demo-status">まだ出勤していません</p>
+          <div class="phone-buttons">
+            <button type="button" class="punch" data-action="出勤">出勤</button>
+            <button type="button" class="punch" data-action="休憩">休憩</button>
+            <button type="button" class="punch" data-action="退勤">退勤</button>
+          </div>
+          <ol class="phone-log" id="demo-log" aria-live="polite"></ol>
+        </div>
+        <p class="demo-note">押して試せます(記録は保存されません)</p>
+      </div>
+    </section>
+
+    <!-- ============ こんな困りごと ============ -->
+    <section class="section problems">
+      <h2>店長の月末、こうなっていませんか。</h2>
+      <ul class="problem-list">
+        <li>タイムカードの数字を、1枚ずつ表計算ソフトに打ち直している</li>
+        <li>打刻を忘れたスタッフの勤務時間を、記憶をたどって確かめている</li>
+        <li>シフト表は紙、連絡はLINE、勤務時間は別のノートとバラバラ</li>
+      </ul>
+    </section>
+
+    <!-- ============ できること ============ -->
+    <section class="section" id="features">
+      <h2>キザミでできること</h2>
+      <div class="features">
+        <article class="feature">
+          <h3>スマホで打刻</h3>
+          <p>お店に置いたQRコードを読み取って打刻します。お店の外からは打刻できないので、不正も防げます。</p>
+        </article>
+        <article class="feature">
+          <h3>自動で集計</h3>
+          <p>休憩時間、深夜の時間帯、残業を自動で分けて集計します。月末に計算し直す必要はありません。</p>
+        </article>
+        <article class="feature">
+          <h3>打刻忘れのお知らせ</h3>
+          <p>シフトの開始時刻を過ぎても打刻がないと、本人と店長に通知します。あとから直すときは理由も記録されます。</p>
+        </article>
+        <article class="feature">
+          <h3>シフト表と連動</h3>
+          <p>スタッフは希望シフトをアプリから提出。店長が確定すると、全員のスマホに届きます。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 使い方(順番がある内容) ============ -->
+    <section class="section section-tint" id="how">
+      <h2>使い始めるまで、3ステップ</h2>
+      <ol class="steps">
+        <li><h3>お店を登録する</h3><p>店舗名と営業時間を入力します。5分ほどで終わります。</p></li>
+        <li><h3>スタッフを招待する</h3><p>招待リンクを送るだけ。スタッフは自分のスマホで登録します。</p></li>
+        <li><h3>QRコードを置く</h3><p>印刷したQRコードを、レジの横などに貼れば準備完了です。</p></li>
+      </ol>
+    </section>
+
+    <!-- ============ 料金(このサイトの中心) ============ -->
+    <section class="section" id="pricing">
+      <h2>料金</h2>
+      <p class="section-lead">スタッフの人数を動かすと、毎月の料金がその場で計算されます。</p>
+
+      <!-- 【つながり④】人数と支払い方法を変えると、js/script.js が料金を計算し直す -->
+      <div class="calc">
+        <div class="calc-row">
+          <label for="staff">スタッフの人数</label>
+          <output id="staff-output" for="staff">15人</output>
+        </div>
+        <input type="range" id="staff" min="1" max="100" value="15">
+
+        <fieldset class="billing">
+          <legend>支払い方法</legend>
+          <label><input type="radio" name="billing" value="monthly" checked> 毎月払い</label>
+          <label><input type="radio" name="billing" value="yearly"> 1年分まとめて払い(2か月分お得)</label>
+        </fieldset>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3>フリー</h3>
+          <p class="plan-price" id="price-free">0円</p>
+          <p class="plan-unit">5人まで</p>
+          <ul>
+            <li>スマホで打刻</li>
+            <li>勤務時間の自動集計</li>
+            <li>1店舗まで</li>
+          </ul>
+        </article>
+        <article class="plan plan-main">
+          <p class="plan-badge">いちばん選ばれています</p>
+          <h3>スタンダード</h3>
+          <p class="plan-price" id="price-standard">0円</p>
+          <p class="plan-unit">1人あたり月300円</p>
+          <ul>
+            <li>フリーのすべての機能</li>
+            <li>打刻忘れのお知らせ</li>
+            <li>シフト表との連動</li>
+            <li>給与計算用のファイル書き出し</li>
+          </ul>
+        </article>
+        <article class="plan">
+          <h3>プロ</h3>
+          <p class="plan-price" id="price-pro">0円</p>
+          <p class="plan-unit">1人あたり月500円</p>
+          <ul>
+            <li>スタンダードのすべての機能</li>
+            <li>複数店舗の一括管理</li>
+            <li>電話でのサポート</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">表示はすべて税込みです。料金は架空のものです。</p>
+    </section>
+
+    <!-- ============ よくある質問 ============ -->
+    <section class="section section-tint" id="faq">
+      <h2>よくある質問</h2>
+      <div class="faq">
+        <details>
+          <summary>スタッフがスマホを持っていない場合は?</summary>
+          <p>お店のタブレットを1台、打刻用の端末として使うこともできます。</p>
+        </details>
+        <details>
+          <summary>途中でプランを変えられますか?</summary>
+          <p>はい。管理画面からいつでも変更でき、翌月から新しい料金になります。</p>
+        </details>
+        <details>
+          <summary>今使っている給与計算ソフトと一緒に使えますか?</summary>
+          <p>集計結果を表計算ファイル(CSV)で書き出せるので、多くの給与計算ソフトに取り込めます。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ 最後の呼びかけ ============ -->
+    <section class="cta" id="start">
+      <h2>まずは5人まで、無料で。</h2>
+      <p>クレジットカードの登録はいりません。今日の営業から使い始められます。</p>
+      <a href="#top" class="button button-dark">無料で始める(サンプルのため登録はできません)</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-name">キザミ</p>
+    <p>このサイトは、架空の勤怠管理アプリを想定して制作したサンプルです。実在のサービス、会社、店舗とは関係ありません。</p>
+    <p><small>&copy; <span id="year"></span> Kizami(sample)</small></p>
+  </footer>
+
+  <!-- 【つながり⑤】動きは js/script.js -->
+  <script src="js/script.js"></script>
+</body>
+</html>
