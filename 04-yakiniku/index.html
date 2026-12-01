@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>炭火焼肉 ひのこ亭 | みなもと駅 西口</title>
+  <meta name="description" content="架空の焼肉店を想定した制作サンプルです。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+
+  <!-- 【つながり①】見た目は css/style.css -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip">本文へ移動</a>
+
+  <!-- ============ ヘッダー ============ -->
+  <header class="header">
+    <a href="#top" class="logo"><small>炭火焼肉</small>ひのこ亭</a>
+
+    <!-- 【つながり②】js/script.js がメニューを開け閉めする -->
+    <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="global-nav">メニュー</button>
+
+    <nav class="nav" id="global-nav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="#menu">お品書き</a></li>
+        <li><a href="#course">コース</a></li>
+        <li><a href="#seats">お席</a></li>
+        <li><a href="#info">店舗情報</a></li>
+      </ul>
+      <a href="#reserve" class="button">ご予約</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ ファーストビュー ============ -->
+    <section class="hero" id="top">
+      <img class="hero-photo"
+           src="https://images.unsplash.com/photo-1773903447504-7408156f5502?w=2000&q=80&auto=format&fit=crop"
+           alt="炭火の網の上で、肉と野菜が焼けている様子"
+           width="2000" height="1333">
+      <div class="hero-text">
+        <h1>炭の香りまで、<br>ごちそうに。</h1>
+        <p>みなもと駅 西口から徒歩2分。備長炭の強い火で、表面は香ばしく、中はやわらかく焼き上げます。</p>
+        <p class="hero-hours">17:00〜23:00(火曜定休)</p>
+      </div>
+    </section>
+
+    <!-- ============ こだわり ============ -->
+    <section class="section points">
+      <div class="point">
+        <h2>備長炭</h2>
+        <p>火力が強く、煙が少ない備長炭を使います。脂が炭に落ちて立つ香りが、焼肉の味の半分です。</p>
+      </div>
+      <div class="point">
+        <h2>自家製のタレ</h2>
+        <p>醤油と果物を合わせ、3日かけて寝かせたタレ。肉の部位ごとに、甘さを変えています。</p>
+      </div>
+      <div class="point">
+        <h2>注文ごとに切る</h2>
+        <p>肉は塊のまま仕入れ、ご注文を受けてから切り分けます。切り口が乾かないので、肉汁が残ります。</p>
+      </div>
+    </section>
+
+    <!-- ============ お品書き(タブで切り替え) ============ -->
+    <section class="section" id="menu">
+      <h2 class="section-title">お品書き</h2>
+
+      <!-- 【つながり③】タブの data-tab を js/script.js が読み、表示する料理を切り替える -->
+      <div class="tabs" role="tablist" aria-label="お品書きの種類">
+        <button type="button" class="tab" role="tab" data-tab="おすすめ" aria-selected="true">おすすめ</button>
+        <button type="button" class="tab" role="tab" data-tab="牛" aria-selected="false">牛</button>
+        <button type="button" class="tab" role="tab" data-tab="豚・鶏" aria-selected="false">豚・鶏</button>
+        <button type="button" class="tab" role="tab" data-tab="野菜・〆" aria-selected="false">野菜・〆</button>
+      </div>
+
+      <!-- 【つながり④】料理の一覧は js/script.js の menu(料理のデータ)から自動で作られる -->
+      <ul class="menu-list" id="menu-list" role="tabpanel"></ul>
+      <p class="note">価格はすべて税込みです。仕入れによって、品切れになることがあります。</p>
+    </section>
+
+    <!-- ============ コース ============ -->
+    <section class="section section-wood" id="course">
+      <h2 class="section-title">コース</h2>
+      <p class="section-lead">2名様から。ご予約の際にお選びください。</p>
+      <div class="courses">
+        <article class="course">
+          <h3>梅</h3>
+          <p class="course-price">4,000円<small>/お一人様</small></p>
+          <p>はじめての方に。人気の部位を少しずつ、全8品。</p>
+        </article>
+        <article class="course course-main">
+          <h3>竹</h3>
+          <p class="course-price">5,500円<small>/お一人様</small></p>
+          <p>厚切りタンと、その日の希少部位が入る全10品。</p>
+        </article>
+        <article class="course">
+          <h3>松</h3>
+          <p class="course-price">8,000円<small>/お一人様</small></p>
+          <p>特選ロースの焼きすきまで味わう、全12品。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ お席 ============ -->
+    <section class="section seats" id="seats">
+      <img src="https://images.unsplash.com/photo-1774014045844-a471a834933c?w=1200&q=80&auto=format&fit=crop"
+           alt="テーブルの上に、焼く前の肉を盛った皿が置かれている様子"
+           width="1200" height="800" loading="lazy">
+      <div>
+        <h2 class="section-title">お席</h2>
+        <dl class="seat-list">
+          <dt>テーブル席</dt><dd>4名様×6卓。仕切りを外して、最大16名様の宴会もできます。</dd>
+          <dt>個室</dt><dd>掘りごたつの個室が2部屋(各6名様まで)。顔合わせや接待にも。</dd>
+          <dt>カウンター</dt><dd>目の前で炭火を眺められる6席。おひとり様も歓迎です。</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ ご予約 ============ -->
+    <section class="section section-wood" id="reserve">
+      <h2 class="section-title">ご予約</h2>
+      <p class="section-lead">入力すると、右側に予約内容と合計金額が表示されます。</p>
+
+      <!-- 【つながり⑤】入力が変わるたびに js/script.js が内容を確認し、合計を計算する -->
+      <div class="reserve">
+        <form class="form" id="reserve-form" novalidate>
+          <div class="field">
+            <label for="date">日にち</label>
+            <input type="date" id="date" name="date">
+            <p class="error" id="date-error"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="time">時間</label>
+              <!-- 時間の選択肢は js/script.js が営業時間から作る -->
+              <select id="time" name="time"></select>
+            </div>
+            <div class="field">
+              <label for="people">人数</label>
+              <select id="people" name="people"></select>
+            </div>
+          </div>
+          <fieldset class="field course-select">
+            <legend>コース</legend>
+            <label><input type="radio" name="course" value="none" checked> 席のみ</label>
+            <label><input type="radio" name="course" value="梅"> 梅 4,000円</label>
+            <label><input type="radio" name="course" value="竹"> 竹 5,500円</label>
+            <label><input type="radio" name="course" value="松"> 松 8,000円</label>
+          </fieldset>
+          <p class="error" id="course-error"></p>
+          <button type="submit" class="button button-wide">この内容で予約する</button>
+        </form>
+
+        <!-- 予約内容のまとめ(js/script.js が書き込む) -->
+        <aside class="summary" aria-live="polite">
+          <h3>予約内容</h3>
+          <dl id="summary-list"></dl>
+          <p class="summary-total" id="summary-total"></p>
+          <p class="summary-result" id="summary-result"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 店舗情報 ============ -->
+    <section class="section" id="info">
+      <h2 class="section-title">店舗情報</h2>
+      <dl class="info">
+        <dt>店名</dt><dd>炭火焼肉 ひのこ亭</dd>
+        <dt>住所</dt><dd>〒000-0000 みなもと市西町2丁目8-1 1階</dd>
+        <dt>アクセス</dt><dd>みなもと駅 西口から徒歩2分</dd>
+        <dt>営業時間</dt><dd>17:00〜23:00(料理のラストオーダー 22:30)</dd>
+        <dt>定休日</dt><dd>火曜日</dd>
+        <dt>電話</dt><dd>000-000-0000</dd>
+        <dt>お支払い</dt><dd>現金、クレジットカード、電子マネー、QRコード決済</dd>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-name">炭火焼肉 ひのこ亭</p>
+    <p>このサイトは、架空の焼肉店を想定して制作したサンプルです。実在の店舗、住所、電話番号とは関係ありません。写真は Unsplash の無料写真を使用しています。</p>
+    <p><small>&copy; <span id="year"></span> Hinokotei(sample)</small></p>
+  </footer>
+
+  <!-- スマホのときだけ画面の下に出るボタン(電話と予約にすぐ行けるように) -->
+  <div class="mobile-bar">
+    <a href="tel:000-000-0000">電話する</a>
+    <a href="#reserve">予約する</a>
+  </div>
+
+  <!-- 【つながり⑥】動きは js/script.js -->
+  <script src="js/script.js"></script>
+</body>
+</html>

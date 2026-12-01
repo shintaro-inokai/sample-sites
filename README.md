@@ -8,7 +8,7 @@
 | [01-clinic](01-clinic/) | 医療 | 整形外科・リハビリのクリニック |
 | [02-architect](02-architect/) | 建築 | 一級建築士事務所 |
 | [03-saas](03-saas/) | IT | 勤怠管理アプリの紹介ページ |
-| 04-(制作中) | 飲食 | 焼肉店 |
+| [04-yakiniku](04-yakiniku/) | 飲食 | 焼肉店 |
 
 ## 使った技術
 HTML / CSS / JavaScript(ライブラリなし)
