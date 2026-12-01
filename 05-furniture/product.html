@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- タイトルは js/product.js が家具の名前に書き換える -->
+  <title>家具 | 常永 TOKOWA</title>
+  <meta name="description" content="架空の家具ブランドを想定した制作サンプルです。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip">本文へ移動</a>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <span class="logo-ja">常永</span>
+      <span class="logo-en">TOKOWA</span>
+    </a>
+    <a href="index.html#collection" class="text-link">家具の一覧へ</a>
+  </header>
+
+  <!-- 中身は js/product.js が、URL の ?id= に合う家具のデータから書き込む -->
+  <main id="main" class="detail">
+
+    <figure class="detail-photo">
+      <!-- 【つながり】経年変化のスライダーを動かすと、js/product.js がこの写真の色(filter)を変える -->
+      <img id="photo" src="" alt="">
+      <figcaption>写真はイメージです。</figcaption>
+    </figure>
+
+    <div class="detail-body">
+      <p class="product-type" id="type"></p>
+      <h1 id="name"></h1>
+      <p class="detail-text" id="text"></p>
+
+      <!-- ===== 仕様を選ぶ ===== -->
+      <!-- 【つながり】選ぶたびに js/product.js が値段を計算し直す -->
+      <form class="options" id="options">
+        <fieldset>
+          <legend>木の種類</legend>
+          <div class="woods" id="woods"></div>
+          <p class="wood-text" id="wood-text"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>サイズ・仕様</legend>
+          <div class="sizes" id="sizes"></div>
+        </fieldset>
+      </form>
+
+      <p class="detail-price"><span id="price"></span><small>税込み・送料込み</small></p>
+
+      <!-- ===== 経年変化 ===== -->
+      <section class="aging" aria-labelledby="aging-title">
+        <h2 id="aging-title">年月による色の変化</h2>
+        <p>無垢材は、日の光にあたって少しずつ色が変わります。つまみを動かすと、選んだ木の変化をイメージで確かめられます。</p>
+        <div class="aging-row">
+          <label for="years">お届けから</label>
+          <input type="range" id="years" min="0" max="20" step="1" value="0">
+          <output id="years-output" for="years">0年</output>
+        </div>
+      </section>
+
+      <a href="index.html#showroom" class="button">ショールームで実物を見る</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-logo">常永 <span>TOKOWA</span></p>
+    <p>このサイトは、架空の家具ブランドを想定して制作したサンプルです。実在の会社、製品、住所とは関係ありません。写真は Unsplash の無料写真を使用しています。</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

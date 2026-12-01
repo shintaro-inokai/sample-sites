@@ -9,6 +9,7 @@
 | [02-architect](02-architect/) | 建築 | 一級建築士事務所 |
 | [03-saas](03-saas/) | IT | 勤怠管理アプリの紹介ページ |
 | [04-yakiniku](04-yakiniku/) | 飲食 | 焼肉店 |
+| [05-furniture](05-furniture/) | 家具 | 国産無垢材の高級家具ブランド |
 
 ## 使った技術
 HTML / CSS / JavaScript(ライブラリなし)

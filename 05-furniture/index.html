@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常永 TOKOWA | 国産無垢材の家具</title>
+  <meta name="description" content="架空の家具ブランドを想定した制作サンプルです。">
+
+  <!-- フォント:見出しは明朝(Noto Serif JP)、本文はゴシック、ロゴの英字は Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- 【つながり①】見た目は css/style.css(家具のページと共通) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip">本文へ移動</a>
+
+  <!-- ============ ヘッダー ============ -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <span class="logo-ja">常永</span>
+      <span class="logo-en">TOKOWA</span>
+    </a>
+    <!-- 【つながり②】js/main.js がメニューを開け閉めする -->
+    <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="global-nav">メニュー</button>
+    <nav class="nav" id="global-nav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="#collection">家具</a></li>
+        <li><a href="#craft">つくり方</a></li>
+        <li><a href="#showroom">ショールーム</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ ファーストビュー ============ -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>百年先の、<br>暮らしの道具に。</h1>
+        <p>国産の無垢材を、職人が一脚ずつ削り出してつくる家具。傷も色の変化も、家族の時間として刻まれていきます。</p>
+        <a href="#collection" class="text-link">家具を見る</a>
+      </div>
+      <figure class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1732575966442-b2d665c080d2?w=1400&q=80&auto=format"
+             alt="木の棒を束ねたような脚を持つ、丸いテーブル"
+             width="1000" height="1500">
+      </figure>
+    </section>
+
+    <!-- ============ 考え方 ============ -->
+    <section class="section intro">
+      <p class="intro-lead">家具は、買い替えるものではなく、<br>直しながら受け継ぐもの。</p>
+      <div class="intro-body">
+        <p>常永の家具は、木の板を貼り合わせた合板を使わず、すべて一本の木から切り出した無垢材でつくります。表面はオイルで仕上げ、傷がついても紙やすりで削れば元に戻せます。</p>
+        <p>お届けした家具は、何年たっても工房で修理を受けつけます。親から子へ、そのまた子へ。百年使える家具を目指しています。</p>
+      </div>
+    </section>
+
+    <!-- ============ 家具の一覧 ============ -->
+    <section class="section" id="collection">
+      <div class="section-head">
+        <h2>家具</h2>
+        <!-- 【つながり③】data-room を js/main.js が読み、部屋ごとに絞り込む -->
+        <div class="filters" role="group" aria-label="部屋で絞り込む">
+          <button type="button" class="filter is-active" data-room="all" aria-pressed="true">すべて</button>
+          <button type="button" class="filter" data-room="ダイニング" aria-pressed="false">ダイニング</button>
+          <button type="button" class="filter" data-room="リビング" aria-pressed="false">リビング</button>
+          <button type="button" class="filter" data-room="収納" aria-pressed="false">収納</button>
+        </div>
+      </div>
+      <!-- 【つながり④】家具のカードは js/data.js のデータから js/main.js が作る -->
+      <ul class="products" id="product-list"></ul>
+    </section>
+
+    <!-- ============ つくり方 ============ -->
+    <section class="section craft" id="craft">
+      <h2>つくり方</h2>
+      <div class="craft-grid">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1659930087003-2d64e33181f7?w=1200&q=80&auto=format"
+               alt="職人が鉛筆で、木の板に印をつけている手元" width="1000" height="667" loading="lazy">
+        </figure>
+        <ol class="craft-steps">
+          <li>
+            <h3>木を選ぶ</h3>
+            <p>国内の山で育った木を丸太で仕入れ、2年かけて自然に乾かします。木目と色を見て、1つの家具に使う板をそろえます。</p>
+          </li>
+          <li>
+            <h3>削り出す</h3>
+            <p>座面や背もたれの曲線は、機械で荒く削ったあと、職人が鉋(かんな)と小刀で仕上げます。</p>
+          </li>
+          <li>
+            <h3>組んで、仕上げる</h3>
+            <p>釘や金具を使わず、木と木を組み合わせてつなぎます。最後に植物のオイルを3回塗り重ねます。</p>
+          </li>
+        </ol>
+        <figure class="craft-photo-2">
+          <img src="https://images.unsplash.com/photo-1497219055242-93359eeed651?w=1400&q=80&auto=format"
+               alt="職人が彫刻刀で木を削っている手元" width="1000" height="505" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ ショールーム ============ -->
+    <section class="section showroom" id="showroom">
+      <h2>ショールーム</h2>
+      <p class="showroom-lead">家具は、座って、触れて選んでいただきたいと考えています。工房に併設したショールームで、全ての家具と木の見本をご覧いただけます。</p>
+      <dl class="info">
+        <dt>住所</dt><dd>〒000-0000 みなもと市北町5丁目1-2</dd>
+        <dt>営業時間</dt><dd>11:00〜18:00(水曜・木曜定休)</dd>
+        <dt>ご予約</dt><dd>予約なしでもご覧いただけます。ご相談をご希望の方は、お電話でご予約ください。</dd>
+        <dt>電話</dt><dd>000-000-0000</dd>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-logo">常永 <span>TOKOWA</span></p>
+    <p>このサイトは、架空の家具ブランドを想定して制作したサンプルです。実在の会社、製品、住所とは関係ありません。写真は Unsplash の無料写真を使用しています。</p>
+    <p><small>&copy; <span id="year"></span> TOKOWA(sample)</small></p>
+  </footer>
+
+  <!-- 【つながり⑤】data.js(データ)を先に読み、そのデータを main.js が使う。順番が逆だと動かない -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
