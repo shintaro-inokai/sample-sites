@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- タイトルは js/course.js がコース名に書き換える -->
+  <title>コースのご案内 | 炭火焼肉 ひのこ亭</title>
+  <meta name="description" content="架空の焼肉店を想定した制作サンプルです。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+
+  <!-- トップページと同じ style.css を使う(色や文字をそろえるため) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip">本文へ移動</a>
+
+  <header class="header">
+    <a href="index.html" class="logo"><small>炭火焼肉</small>ひのこ亭</a>
+    <a href="index.html#reserve" class="button">ご予約</a>
+  </header>
+
+  <main id="main" class="course-page">
+
+    <p class="back"><a href="index.html#course">コースの一覧に戻る</a></p>
+
+    <!-- 梅・竹・松の切り替え(押すと同じページのまま、URLの ?c= だけが変わる) -->
+    <!-- 【つながり】href の ?c=ume などを js/course.js が読み取る -->
+    <nav class="course-switch" aria-label="コースの切り替え">
+      <a href="course.html?c=ume" data-key="ume">梅</a>
+      <a href="course.html?c=take" data-key="take">竹</a>
+      <a href="course.html?c=matsu" data-key="matsu">松</a>
+    </nav>
+
+    <!-- ここから下の中身は、js/course.js がコースのデータから書き込む -->
+    <article class="course-detail">
+      <!-- 左に写真、右にコース名と値段(スマホでは縦に並ぶ) -->
+      <div class="course-top">
+        <figure>
+          <img class="course-photo" id="course-photo" src="" alt="">
+          <!-- フリー素材の写真なので、実際の料理と同じではないことを書いておく -->
+          <figcaption class="photo-note">写真はイメージです。</figcaption>
+        </figure>
+        <div class="course-head">
+          <h1 id="course-name"></h1>
+          <p class="course-detail-price" id="course-price"></p>
+          <p id="course-lead"></p>
+        </div>
+      </div>
+
+      <h2 class="course-list-title" id="course-count"></h2>
+      <ol class="course-items" id="course-items"></ol>
+
+      <ul class="course-notes">
+        <li>ご予約は2名様から、前日までにお願いします。</li>
+        <li>お席のご利用は2時間です。</li>
+        <li>仕入れによって、内容が変わることがあります。</li>
+      </ul>
+
+      <a class="button button-wide" id="course-reserve" href="index.html#reserve">このコースで予約する</a>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-name">炭火焼肉 ひのこ亭</p>
+    <p>このサイトは、架空の焼肉店を想定して制作したサンプルです。実在の店舗、住所、電話番号とは関係ありません。写真は Unsplash の無料写真を使用しています。</p>
+  </footer>
+
+  <script src="js/course.js"></script>
+</body>
+</html>

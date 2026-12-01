@@ -180,6 +180,13 @@ function updateSummary() {
   return ok;
 }
 
+// コースのページの「このコースで予約する」から来たとき(URL が index.html?course=竹#reserve)は、
+// そのコースを最初から選んでおく
+const fromCourse = new URLSearchParams(location.search).get('course');
+if (coursePrice[fromCourse]) {
+  document.querySelector('input[name="course"][value="' + fromCourse + '"]').checked = true;
+}
+
 // どの入力が変わっても、まとめを更新する
 form.addEventListener('input', updateSummary);
 form.addEventListener('change', updateSummary);

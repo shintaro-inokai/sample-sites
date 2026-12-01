@@ -86,23 +86,34 @@
     <!-- ============ コース ============ -->
     <section class="section section-wood" id="course">
       <h2 class="section-title">コース</h2>
-      <p class="section-lead">2名様から。ご予約の際にお選びください。</p>
+      <p class="section-lead">2名様から。それぞれのコースの料理が楽しめます。
+
+      </p>
       <div class="courses">
-        <article class="course">
+        <!-- 【つながり】course.html?c=ume … course.html の js/course.js が「ume」を読み取って梅コースを表示する -->
+        <!-- target="_blank" で新しいタブで開く。rel="noopener" は開いた先のページから元のページを操作させないための決まり文句 -->
+        <a class="course" href="course.html?c=ume" target="_blank" rel="noopener">
           <h3>梅</h3>
           <p class="course-price">4,000円<small>/お一人様</small></p>
           <p>はじめての方に。人気の部位を少しずつ、全8品。</p>
-        </article>
-        <article class="course course-main">
+          <span class="course-more">料理の内容を見る</span>
+        </a>
+        <!-- 【つながり】course.html?c=take … course.html の js/course.js が「take」を読み取って竹コースを表示する -->
+        <!-- target="_blank" で新しいタブで開く。rel="noopener" は開いた先のページから元のページを操作させないための決まり文句 -->
+        <a class="course course-main" href="course.html?c=take" target="_blank" rel="noopener">
           <h3>竹</h3>
           <p class="course-price">5,500円<small>/お一人様</small></p>
           <p>厚切りタンと、その日の希少部位が入る全10品。</p>
-        </article>
-        <article class="course">
+          <span class="course-more">料理の内容を見る</span>
+        </a>
+        <!-- 【つながり】course.html?c=matsu … course.html の js/course.js が「matsu」を読み取って松コースを表示する -->
+        <!-- target="_blank" で新しいタブで開く。rel="noopener" は開いた先のページから元のページを操作させないための決まり文句 -->
+        <a class="course" href="course.html?c=matsu" target="_blank" rel="noopener">
           <h3>松</h3>
           <p class="course-price">8,000円<small>/お一人様</small></p>
           <p>特選ロースの焼きすきまで味わう、全12品。</p>
-        </article>
+          <span class="course-more">料理の内容を見る</span>
+        </a>
       </div>
     </section>
 

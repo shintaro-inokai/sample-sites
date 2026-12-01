@@ -12,6 +12,8 @@
 - 定休日(火曜日)や、1名でのコース選択など、予約できない条件をその場で知らせる
 - 時間と人数の選択肢は、営業時間と席数から JavaScript で作っている
 - スマートフォンでは、画面の下に「電話する」「予約する」のボタンを固定した
+- コースを押すと、料理の内容のページが新しいタブで開く。ページは `course.html` の1つだけで、URL の `?c=ume` などで梅・竹・松を切り替える
+- コースのページの「このコースで予約する」から戻ると、予約フォームでそのコースが選ばれた状態になる
 - 炭の黒と火の色を使い、夜のお店らしい雰囲気にした
 
 ## 使った技術
@@ -20,9 +22,12 @@ HTML / CSS / JavaScript(ライブラリなし)
 ## ファイル構成
 ```
 04-yakiniku/
-├── index.html     … ページの中身
-├── css/style.css  … 見た目
-└── js/script.js   … 動き(メニュー、お品書きのタブ、予約フォーム)
+├── index.html     … トップページ
+├── course.html    … コースの内容のページ(梅・竹・松で共通)
+├── css/style.css  … 見た目(2つのページで共通)
+└── js/
+    ├── script.js  … トップページの動き(メニュー、お品書きのタブ、予約フォーム)
+    └── course.js  … コースのページの動き(URL を読んでコースを表示)
 ```
 
 ## 写真の出典
@@ -34,3 +39,6 @@ HTML / CSS / JavaScript(ライブラリなし)
 - 豚トロ:https://unsplash.com/photos/hrkEJHZpUMs
 - 焼き野菜の盛り合わせ:https://unsplash.com/photos/zSKijIPD-Yo
 - お席:https://unsplash.com/photos/Shzb6CEVPtU
+- 梅コース:https://unsplash.com/photos/g68m5V_jkDE
+- 竹コース:https://unsplash.com/photos/o9n3krP7u90
+- 松コース:https://unsplash.com/photos/ueJz76nvnk8

@@ -62,7 +62,7 @@ h1, h2, h3 { font-family: var(--mincho); font-weight: 700; line-height: 1.5; }
   cursor: pointer;
 }
 .button:hover { filter: brightness(1.08); }
-.button-wide { width: 100%; padding: 16px; font-size: 1.05rem; }
+.button-wide { width: 100%; padding: 16px; font-size: 1.05rem; text-align: center; }
 
 /* ---------- 2. ヘッダー ---------- */
 .header {
@@ -149,13 +149,18 @@ h1, h2, h3 { font-family: var(--mincho); font-weight: 700; line-height: 1.5; }
 .menu-text p { margin-top: 4px; color: var(--sub); font-size: 0.95rem; }
 
 /* ---------- 6. コース ---------- */
-.courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
 .course { padding: 32px 28px; border: 1px solid var(--line); border-radius: 4px; }
 .course-main { border-color: var(--ember); }
 .course h3 { font-size: 2rem; font-weight: 900; }
 .course-price { margin: 4px 0 12px; font-size: 1.4rem; font-weight: 700; color: var(--ember); }
 .course-price small { font-size: 0.85rem; color: var(--sub); font-weight: 400; }
-.course p:last-child { color: var(--sub); }
+.course > p:not(.course-price) { color: var(--sub); }
+/* カード全体がリンクなので、下線を消して、押せることがわかるようにする */
+a.course { display: flex; flex-direction: column; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+a.course:hover { border-color: var(--ember); background: rgba(240, 162, 59, 0.06); }
+/* margin-top: auto … 上の余白を自動で広げて、カードの一番下にそろえる */
+.course-more { align-self: flex-start; margin-top: auto; padding-top: 16px; color: var(--ember); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
 
 /* ---------- 7. お席 ---------- */
 .seats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
@@ -225,6 +230,62 @@ h1, h2, h3 { font-family: var(--mincho); font-weight: 700; line-height: 1.5; }
 .footer p + p { margin-top: 8px; }
 .footer-name { font-family: var(--mincho); font-weight: 900; font-size: 1.2rem; color: var(--paper); }
 
+/* ---------- コースの内容のページ(course.html) ---------- */
+.course-page { max-width: 1040px; margin: 0 auto; padding: 40px var(--side) 96px; }
+.back a { color: var(--sub); font-size: 0.9rem; }
+.back a:hover { color: var(--ember); }
+
+.course-switch { display: flex; gap: 8px; margin: 24px 0 32px; }
+.course-switch a {
+  flex: 1;
+  padding: 12px;
+  text-align: center;
+  font-family: var(--mincho);
+  font-weight: 900;
+  font-size: 1.3rem;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.course-switch a:hover { border-color: var(--ember); }
+/* 【つながり】js/course.js が今のコースに aria-current="page" をつける */
+.course-switch a[aria-current="page"] { background: var(--ember); color: var(--charcoal); border-color: var(--ember); }
+
+/* 写真(左)とコース名(右)を横に並べる */
+.course-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+/* 切り抜かずに元の形で表示する。縦長の写真が大きくなりすぎないよう、高さの上限だけ決める */
+.course-photo { width: 100%; height: auto; max-height: 72vh; object-fit: contain; border-radius: 4px; }
+/* 【つながり】js/course.js が wide: true のコースに is-wide をつける → 写真を幅いっぱいの横長(16:9)にして、文字は下に置く */
+.course-top.is-wide { grid-template-columns: 1fr; gap: 28px; }
+.course-top.is-wide .course-photo { aspect-ratio: 16 / 9; max-height: none; object-fit: cover; }
+.photo-note { margin-top: 6px; font-size: 0.8rem; color: var(--sub); text-align: right; }
+.course-head { margin: 0; }
+.course-head h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; }
+.course-detail-price { font-size: 1.6rem; font-weight: 700; color: var(--ember); }
+.course-detail-price small { font-size: 0.9rem; color: var(--sub); font-weight: 400; }
+.course-head p:last-child { margin-top: 8px; color: var(--sub); }
+
+.course-list-title { font-size: 1.3rem; margin-bottom: 12px; }
+.course-items { list-style: none; counter-reset: dish; border-top: 1px solid var(--line); }
+.course-items li {
+  counter-increment: dish;
+  display: grid;
+  grid-template-columns: 2.5em 1fr;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--line);
+  font-weight: 700;
+}
+.course-items li::before { content: counter(dish); color: var(--ember); font-family: var(--mincho); }
+.course-items li span { grid-column: 2; font-weight: 400; font-size: 0.9rem; color: var(--sub); }
+
+.course-notes { margin: 28px 0 36px; padding-left: 1.2em; color: var(--sub); font-size: 0.9rem; }
+
 /* スマホ用の下のボタン(PCでは隠す) */
 .mobile-bar { display: none; }
 
@@ -233,6 +294,7 @@ h1, h2, h3 { font-family: var(--mincho); font-weight: 700; line-height: 1.5; }
    ========================================================= */
 @media (max-width: 960px) {
   .points, .courses { grid-template-columns: 1fr; gap: 32px; }
+  .course-top { grid-template-columns: 1fr; gap: 24px; }
   .seats, .reserve { grid-template-columns: 1fr; gap: 32px; }
   .summary { position: static; }
 }
